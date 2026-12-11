@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pulso Comercial: plataforma accesible con términos claros, guías paso a paso y atención personalizada para clientes.">
+  <title>Pulso Comercial | Información Clara y Accesible</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Enlace de salto para navegación por teclado y lectores de pantalla -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="#inicio" class="brand" aria-label="Pulso Comercial - Ir al inicio">
+        <span class="brand-badge" aria-hidden="true">PC</span>
+        <span class="brand-name">Pulso Comercial</span>
+      </a>
+
+      <!-- Botón de menú hamburguesa accesible gestionado con JavaScript -->
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle-btn"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Abrir menú de navegación">
+        <span class="hamburger-icon" aria-hidden="true"></span>
+        <span id="nav-toggle-text">Menú</span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link active" aria-current="page">Inicio</a></li>
+          <li><a href="#guia" class="nav-link">Guía</a></li>
+          <li><a href="#consultas" class="nav-link">Consultas</a></li>
+          <li><a href="#usuario" class="nav-link">Usuario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- SECCIÓN 1: INICIO (2 columnas para Términos y Recomendaciones según boceto) -->
+    <section id="inicio" class="section" aria-labelledby="titulo-inicio">
+      <div class="container">
+        <div class="section-header">
+          <h1 id="titulo-inicio">Información Comercial Clara y Directa</h1>
+          <p class="section-subtitle">
+            Entiende tus derechos, condiciones y mejores prácticas antes de tomar cualquier decisión comercial, sin letras pequeñas ni tecnicismos confusos.
+          </p>
+        </div>
+
+        <div class="grid-two-cols">
+          <!-- Columna Izquierda: Términos -->
+          <article class="card" aria-labelledby="titulo-terminos">
+            <div class="card-header">
+              <span class="card-tag">Claridad Legal</span>
+              <h2 id="titulo-terminos">Términos</h2>
+            </div>
+            <p class="card-intro">
+              Explicamos las condiciones esenciales de contratación en lenguaje sencillo para que tengas el control total:
+            </p>
+            <ul class="accessible-list">
+              <li>
+                <strong>Precios Finales:</strong> Todos los montos incluyen impuestos y cargos administrativos desde el primer momento.
+              </li>
+              <li>
+                <strong>Cancelación Libre:</strong> Puedes dar de baja cualquier servicio en cualquier momento sin penalizaciones ocultas.
+              </li>
+              <li>
+                <strong>Plazos de Garantía:</strong> Tienes 30 días calendario para solicitar cambios o reembolsos íntegros.
+              </li>
+              <li>
+                <strong>Privacidad de Datos:</strong> Tu información nunca se comparte con terceros sin tu autorización explícita.
+              </li>
+            </ul>
+            <div class="card-footer">
+              <a href="#guia" class="btn btn-primary">Ver guía paso a paso</a>
+            </div>
+          </article>
+
+          <!-- Columna Derecha: Recomendaciones -->
+          <article class="card" aria-labelledby="titulo-recomendaciones">
+            <div class="card-header">
+              <span class="card-tag">Buenas Prácticas</span>
+              <h2 id="titulo-recomendaciones">Recomendaciones</h2>
+            </div>
+            <p class="card-intro">
+              Sigue estos consejos prácticos antes de cerrar un acuerdo o realizar una compra importante:
+            </p>
+            <ul class="accessible-list">
+              <li>
+                <strong>Verifica el Resumen:</strong> Revisa siempre el desglose de costos antes de confirmar tu operación.
+              </li>
+              <li>
+                <strong>Guarda tus Comprobantes:</strong> Descarga o solicita copia digital de cada acuerdo o recibo generado.
+              </li>
+              <li>
+                <strong>Pregunta sin Compromiso:</strong> Si un término no queda claro, usa nuestro canal de consultas antes de pagar.
+              </li>
+              <li>
+                <strong>Compara Opciones:</strong> Evalúa qué plan o servicio se ajusta realmente a tu necesidad actual.
+              </li>
+            </ul>
+            <div class="card-footer">
+              <a href="#consultas" class="btn btn-secondary">Hacer una consulta</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: GUÍA -->
+    <section id="guia" class="section section-alt" aria-labelledby="titulo-guia">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titulo-guia">Guía de Autonomía Comercial</h2>
+          <p class="section-subtitle">
+            Tres pasos predecibles para evaluar cualquier oferta comercial con total seguridad.
+          </p>
+        </div>
+
+        <div class="grid-three-cols">
+          <article class="card">
+            <span class="step-number" aria-hidden="true">Paso 1</span>
+            <h3>Identifica el Alcance</h3>
+            <p>
+              Confirma exactamente qué incluye el producto o servicio, cuál es su duración y qué elementos se cobran por separado.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="step-number" aria-hidden="true">Paso 2</span>
+            <h3>Revisa Condiciones de Cambio</h3>
+            <p>
+              Consulta cómo modificar tu plan, pausar el servicio o solicitar asistencia técnica sin costos adicionales.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="step-number" aria-hidden="true">Paso 3</span>
+            <h3>Confirma con Respaldo</h3>
+            <p>
+              Asegúrate de recibir un número de seguimiento y un documento legible con el resumen de tu operación.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CONSULTAS -->
+    <section id="consultas" class="section" aria-labelledby="titulo-consultas">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titulo-consultas">Consultas Directas</h2>
+          <p class="section-subtitle">
+            ¿Tienes dudas sobre un término o condición? Envíanos tu pregunta y recibirás una respuesta clara y sin rodeos.
+          </p>
+        </div>
+
+        <div class="card form-card">
+          <form id="form-consultas" class="accessible-form" novalidate>
+            <div class="form-group">
+              <label for="consulta-nombre">Nombre completo (obligatorio)</label>
+              <input
+                type="text"
+                id="consulta-nombre"
+                name="nombre"
+                placeholder="Ej. María Fernanda López"
+                required
+                aria-describedby="error-consulta-nombre"
+                autocomplete="name">
+              <span id="error-consulta-nombre" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="consulta-correo">Correo electrónico de respuesta (obligatorio)</label>
+              <input
+                type="email"
+                id="consulta-correo"
+                name="correo"
+                placeholder="Ej. maria@correo.com"
+                required
+                aria-describedby="error-consulta-correo"
+                autocomplete="email">
+              <span id="error-consulta-correo" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="consulta-tema">Tema de tu consulta</label>
+              <select id="consulta-tema" name="tema">
+                <option value="Aclaración de términos y condiciones">Aclaración de términos y condiciones</option>
+                <option value="Dudas sobre precios o facturación">Dudas sobre precios o facturación</option>
+                <option value="Garantías, cambios o cancelaciones">Garantías, cambios o cancelaciones</option>
+                <option value="Otra consulta comercial">Otra consulta comercial</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="consulta-mensaje">Describe tu duda con tus propias palabras (obligatorio)</label>
+              <textarea
+                id="consulta-mensaje"
+                name="mensaje"
+                rows="4"
+                placeholder="Escribe aquí qué información necesitas aclarar..."
+                required
+                aria-describedby="error-consulta-mensaje"></textarea>
+              <span id="error-consulta-mensaje" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enviar consulta</button>
+              <button type="reset" class="btn btn-secondary">Limpiar formulario</button>
+            </div>
+
+            <!-- Región viva para anunciar confirmación de envío -->
+            <div id="status-consultas" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: USUARIO -->
+    <section id="usuario" class="section section-alt" aria-labelledby="titulo-usuario">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titulo-usuario">Portal de Usuario</h2>
+          <p class="section-subtitle">
+            Accede a tus consultas guardadas, historial de acuerdos y preferencias de lectura accesible.
+          </p>
+        </div>
+
+        <div class="grid-two-cols">
+          <div class="card">
+            <h3>Acceso a tu Cuenta</h3>
+            <form id="form-login" class="accessible-form" novalidate>
+              <div class="form-group">
+                <label for="usuario-email">Correo electrónico registrado (obligatorio)</label>
+                <input
+                  type="email"
+                  id="usuario-email"
+                  name="usuario_email"
+                  placeholder="usuario@ejemplo.com"
+                  required
+                  aria-describedby="error-usuario-email"
+                  autocomplete="username">
+                <span id="error-usuario-email" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="usuario-pass">Contraseña (obligatorio)</label>
+                <input
+                  type="password"
+                  id="usuario-pass"
+                  name="usuario_pass"
+                  placeholder="Ingresa tu contraseña"
+                  required
+                  aria-describedby="error-usuario-pass"
+                  autocomplete="current-password">
+                <span id="error-usuario-pass" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+              </div>
+
+              <div id="status-login" class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Preferencias de Claridad</h3>
+            <p class="card-intro">
+              Personaliza cómo deseas recibir tus documentos e información comercial:
+            </p>
+            <form id="form-preferencias" class="accessible-form">
+              <div class="checkbox-group">
+                <input type="checkbox" id="pref-resumen" name="pref_resumen" checked>
+                <label for="pref-resumen">Recibir resúmenes en lectura fácil antes de firmar</label>
+              </div>
+
+              <div class="checkbox-group">
+                <input type="checkbox" id="pref-alertas" name="pref_alertas" checked>
+                <label for="pref-alertas">Notificarme con anticipación cualquier cambio de tarifa</label>
+              </div>
+
+              <div class="checkbox-group">
+                <input type="checkbox" id="pref-copia" name="pref_copia">
+                <label for="pref-copia">Enviar copia de mis consultas a mi correo personal</label>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-secondary">Guardar preferencias</button>
+              </div>
+
+              <div id="status-preferencias" class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-badge" aria-hidden="true">PC</span>
+        <div>
+          <strong>Pulso Comercial</strong>
+          <p>Transparencia y autonomía para cada cliente.</p>
+        </div>
+      </div>
+
+      <nav aria-label="Enlaces del pie de página">
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#guia">Guía</a></li>
+          <li><a href="#consultas">Consultas</a></li>
+          <li><a href="#usuario">Usuario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

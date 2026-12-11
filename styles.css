@@ -1,0 +1,573 @@
+/* ==========================================================================
+   1. VARIABLES Y SISTEMA DE COLOR (REGLA 60-30-10)
+   - 60% Fondo principal: Blanco hueso (#F8F6F0)
+   - 30% Superficies, tarjetas, bordes: Azul oscuro (#0F2537)
+   - 10% Acentos, botones principales, enlaces activos: Amarillo (#F4C430)
+   ========================================================================== */
+:root {
+  --color-bg-primary: #F8F6F0;     /* 60% - Blanco hueso */
+  --color-bg-alt: #EFECE3;         /* Variación sutil de blanco hueso */
+  --color-surface: #0F2537;        /* 30% - Azul oscuro */
+  --color-surface-light: #18364F;  /* Azul oscuro secundario */
+  --color-accent: #F4C430;         /* 10% - Amarillo */
+  --color-accent-hover: #FFD24C;   /* Amarillo luminoso para hover */
+
+  /* Textos con contraste alto */
+  --color-text-on-light: #0F2537;
+  --color-text-muted: #2C4356;
+  --color-text-on-dark: #F8F6F0;
+  --color-text-on-accent: #0F2537;
+  --color-error-bg: #5C1A1B;
+  --color-error-border: #FF9E9E;
+
+  /* Tipografía y espaciado */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --container-max: 1120px;
+  --focus-ring: 3px solid #F4C430;
+}
+
+/* ==========================================================================
+   2. RESET ACCESIBLE Y BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-on-light);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  z-index: 1000;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   3. ENCABEZADO Y NAVEGACIÓN (30% Azul oscuro + 10% Amarillo)
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-surface);
+  color: var(--color-text-on-dark);
+  border-bottom: 3px solid var(--color-accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--color-text-on-dark);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-weight: 800;
+  font-size: 1.125rem;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.5px;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Botón Menú Hamburguesa accesible con JS */
+.nav-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface-light);
+  color: var(--color-text-on-dark);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.875rem;
+  min-height: 44px;
+  min-width: 44px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-toggle-btn:hover {
+  background-color: var(--color-surface);
+}
+
+.hamburger-icon {
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-accent);
+  position: relative;
+}
+
+.hamburger-icon::before,
+.hamburger-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+.hamburger-icon::before {
+  top: -6px;
+}
+
+.hamburger-icon::after {
+  top: 6px;
+}
+
+/* Menú móvil controlado por clase .is-open */
+.main-nav {
+  display: none;
+  width: 100%;
+}
+
+.main-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0.5rem 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.625rem 1rem;
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--color-surface-light);
+  border-color: var(--color-accent);
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   4. SECCIONES Y TARJETAS (60% Blanco hueso + 30% Azul oscuro)
+   ========================================================================== */
+.section {
+  padding: 3.5rem 0;
+  scroll-margin-top: 5rem;
+}
+
+.section-alt {
+  background-color: var(--color-bg-alt);
+  border-top: 2px solid rgba(15, 37, 55, 0.12);
+  border-bottom: 2px solid rgba(15, 37, 55, 0.12);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 2.25rem;
+}
+
+.section-header h1,
+.section-header h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.25;
+  color: var(--color-text-on-light);
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+/* Cuadrículas: 1 columna vertical por debajo de 768px */
+.grid-two-cols,
+.grid-three-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  color: var(--color-text-on-dark);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 18px rgba(15, 37, 55, 0.12);
+}
+
+.card-header {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(248, 246, 240, 0.2);
+  padding-bottom: 0.75rem;
+}
+
+.card-tag,
+.step-number {
+  display: inline-block;
+  background-color: rgba(244, 196, 48, 0.18);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.6rem;
+}
+
+.card h2,
+.card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--color-text-on-dark);
+}
+
+.card-intro {
+  margin: 0 0 1.25rem 0;
+  font-size: 1.05rem;
+}
+
+.accessible-list {
+  margin: 0 0 1.5rem 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.accessible-list li::marker {
+  color: var(--color-accent);
+}
+
+.accessible-list strong {
+  color: var(--color-accent);
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ==========================================================================
+   5. BOTONES, FORMULARIOS Y ESTADOS ACCESIBLES (Mínimo 44px x 44px)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1.35rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text-on-dark);
+  border-color: var(--color-accent);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(244, 196, 48, 0.15);
+}
+
+.form-card {
+  max-width: 720px;
+}
+
+.accessible-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-text-on-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.65rem 0.875rem;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-on-light);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--color-error-border);
+  background-color: #FFF5F5;
+}
+
+.field-error {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  min-height: 1.25rem;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Mensajes de estado tras enviar formularios */
+.form-status {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(244, 196, 48, 0.16);
+  border: 2px solid var(--color-accent);
+  color: var(--color-text-on-dark);
+  font-weight: 600;
+}
+
+.form-status.is-error {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+}
+
+/* ==========================================================================
+   6. PIE DE PÁGINA
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-surface);
+  color: var(--color-text-on-dark);
+  border-top: 3px solid var(--color-accent);
+  padding: 2.25rem 0;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.footer-brand p {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.95rem;
+  color: rgba(248, 246, 240, 0.85);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE TABLET Y ESCRITORIO (>= 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .nav-toggle-btn {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    width: auto;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 0;
+    gap: 0.5rem;
+  }
+
+  .nav-list li + li {
+    border-left: 1px solid rgba(248, 246, 240, 0.35);
+    padding-left: 0.5rem;
+  }
+
+  .grid-two-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-three-cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
